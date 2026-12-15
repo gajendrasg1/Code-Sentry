@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CodeSentry Pro | AI Code Assurance</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+  <div class="brand"><div class="brandmark">⌁</div><div><b>CodeSentry</b><small>PRO • CODE ASSURANCE</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+  <a class="nav" href="#scanner">⌕ <span>Code Scanner</span></a>
+  <a class="nav" href="#results">◈ <span>Findings</span></a>
+  <a class="nav" href="#history">◷ <span>Scan History</span></a>
+  <div class="side-bottom"><div class="online-dot"></div><span>Local analysis engine online</span><small>v2.0.0 • localhost</small></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><span class="crumb">Workspace</span><span class="slash">/</span><b>Overview</b></div><div class="topright"><span class="secure">● LOCAL & PRIVATE</span><div class="avatar">CS</div></div></header>
+<section class="hero" id="overview">
+ <div><div class="eyebrow">INTELLIGENT CODE ASSURANCE</div><h1>Ship cleaner code.<br><span>Stay ahead of risk.</span></h1>
+ <p>Analyze source code, surface security risks, understand bugs, and generate actionable remediation guidance — in one workspace.</p>
+ <a class="primary" href="#scanner">Start a code scan <b>→</b></a></div>
+ <div class="hero-art"><div class="orbit orbit1"></div><div class="orbit orbit2"></div><div class="shield">✓</div><div class="float f1">SECURITY <b>MONITOR</b></div><div class="float f2">CODE QUALITY <b>98%</b></div></div>
+</section>
+<section class="stats">
+ <div class="stat"><div class="stat-label">LATEST QUALITY SCORE</div><div class="stat-value" id="scoreStat">—<small>/100</small></div><div class="stat-foot">Updates after each scan</div></div>
+ <div class="stat"><div class="stat-label">ISSUES DETECTED</div><div class="stat-value" id="issueStat">0</div><div class="stat-foot">Across latest scan</div></div>
+ <div class="stat"><div class="stat-label">SCAN ENGINE</div><div class="stat-value green">READY</div><div class="stat-foot">Local static analysis</div></div>
+</section>
+<section class="panel scanner" id="scanner">
+ <div class="section-head"><div><div class="eyebrow">01 / ANALYSIS</div><h2>Analyze your source code</h2><p>Upload a source file or paste code directly. Your code stays on this computer.</p></div><span class="pill">MAX 5 MB</span></div>
+ <div class="scan-grid">
+  <div class="dropzone" id="dropzone"><div class="upload-icon">↑</div><h3>Drop your code file here</h3><p>or <label for="fileInput">browse files</label></p><small>Python · JavaScript · TypeScript · Java · C/C++ · SQL and more</small><input id="fileInput" type="file" accept=".py,.js,.jsx,.ts,.tsx,.java,.c,.cpp,.cs,.php,.go,.rb,.sql"></div>
+  <div class="pastebox"><div class="paste-head"><b>Paste code</b><select id="languageSelect"><option value="python">Python (.py)</option><option value="javascript">JavaScript (.js)</option><option value="typescript">TypeScript (.ts)</option><option value="java">Java (.java)</option><option value="sql">SQL (.sql)</option><option value="cpp">C++ (.cpp)</option></select></div><textarea id="codeInput" spellcheck="false" placeholder="# Paste your code here&#10;def hello(name):&#10;    return f'Hello, {name}'"></textarea><button class="scanbtn" id="scanText">Run intelligent scan <span>→</span></button></div>
+ </div>
+ <div class="selected-file" id="selectedFile">No file selected</div>
+ <button class="scanbtn uploadbtn" id="scanFile" disabled>Analyze uploaded file <span>→</span></button>
+</section>
+<section class="panel pipeline" id="results">
+ <div class="section-head"><div><div class="eyebrow">02 / MULTI-STAGE REVIEW</div><h2>Analysis pipeline</h2><p>Each stage contributes to the final review.</p></div><span class="pill" id="pipelineStatus">WAITING FOR SCAN</span></div>
+ <div class="agents" id="agents">
+  <div class="agent"><i>01</i><b>Code Intake</b><small>File validation</small></div><div class="agent"><i>02</i><b>Structure</b><small>Syntax checks</small></div><div class="agent"><i>03</i><b>Bug Detection</b><small>Reliability rules</small></div><div class="agent"><i>04</i><b>Security</b><small>Risk patterns</small></div><div class="agent"><i>05</i><b>Fix Guidance</b><small>Remediation</small></div><div class="agent"><i>06</i><b>Test Agent</b><small>Test suggestions</small></div><div class="agent"><i>07</i><b>Report Agent</b><small>Final report</small></div>
+ </div>
+</section>
+<section class="panel result-panel" id="findingPanel">
+ <div class="section-head"><div><div class="eyebrow">03 / SCAN OUTPUT</div><h2>Findings & recommendations</h2><p id="resultSummary">Run a scan to view detailed results.</p></div><button class="secondary" id="downloadReport" disabled>↓ Download report</button></div>
+ <div id="emptyState" class="empty"> <div>⌕</div><b>No scan results yet</b><span>Your findings will appear here after analysis.</span></div>
+ <div id="resultContent" hidden>
+  <div class="score-row"><div class="score-circle" id="scoreCircle"><b id="scoreNumber">0</b><small>QUALITY</small></div><div class="score-meta"><h3 id="riskLabel">Low risk</h3><p id="scoreDescription"></p><div class="metric-chips" id="metricChips"></div></div></div>
+  <div class="findings-list" id="findingsList"></div>
+  <div class="action-grid"><div><h3>Suggested tests</h3><ul id="testList"></ul></div><div><h3>Fix assistant</h3><p>Generate conservative fixes for supported patterns. Always review changes before applying them.</p><button class="secondary" id="generateFix">Generate suggested fixes</button><pre id="fixOutput" hidden></pre></div></div>
+  <div class="disclaimer" id="disclaimer"></div>
+ </div>
+</section>
+<section class="panel history" id="history"><div class="section-head"><div><div class="eyebrow">04 / ACTIVITY</div><h2>Recent scans</h2><p>Your scan history is saved locally in SQLite.</p></div><button class="secondary" id="refreshHistory">↻ Refresh</button></div><div id="historyRows" class="history-rows">No scans yet.</div></section>
+<footer>CodeSentry Pro <span>Built for secure development • Local-first demo</span></footer>
+</main></div>
+<div id="toast" class="toast"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body></html>
