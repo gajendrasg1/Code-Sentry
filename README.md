@@ -85,13 +85,3 @@ python -m unittest discover -s tests -v
 ## Important limitations
 
 This is a static-analysis academic prototype, not a replacement for professional SAST tools or a full compiler. Many checks are pattern-based and may produce false positives or miss issues. Non-Python language support is heuristic; only Python receives AST-based syntax parsing. Suggested fixes are intentionally limited and must be reviewed. The application does not execute uploaded code, access the internet, validate runtime behavior, or guarantee that code is secure. Never upload confidential production code to an untrusted environment.
-
-## Viva / presentation explanation
-
-**Problem:** Developers can overlook common coding mistakes and security weaknesses during development.
-
-**Solution:** CodeSentry organizes static checks into a multi-stage workflow, explains detected risks, recommends mitigations, suggests tests, and preserves scan reports.
-
-**Innovation:** A unified local dashboard combines code-quality scoring, security-oriented checks, remediation guidance, test suggestions, and a persistent scan history without requiring a paid API.
-
-**Future enhancement:** Integrate an optional LLM provider for contextual explanations and patch proposals, add language-specific parser engines, and run tests in an isolated sandbox.
